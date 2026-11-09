@@ -1,0 +1,9 @@
+.section { padding: 1rem; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; list-style: none; padding: 0; }
+.item { min-width: 0; }
+.pad { width: 100%; min-height: 5rem; display: grid; place-items: center; color: #fff; background: #273955; border: 2px solid #7bd7ca; border-radius: .6rem; cursor: pointer; }
+.pad:focus-visible { outline: 3px solid orange; outline-offset: 3px; }
+.pad[data-active="true"] { background: #15796f; }
+.key { font-weight: 700; }
+.name { display: block; }
+@media (min-width: 768px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
