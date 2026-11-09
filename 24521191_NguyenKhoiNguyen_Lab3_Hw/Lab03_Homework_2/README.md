@@ -63,5 +63,5 @@ Documented in `AI_FAILURE_AUDIT.md`:
 3. `ea499d0`: Enforced safe minimum release envelope duration and non-negative delta in tempo scaling.
 
 ## Author
-- Nguyễn Khởi Nguyên — MSSV: 24521191
+- Nguyễn Khôi Nguyên — MSSV: 24521191
 - Trường Đại học Công nghệ Thông tin — ĐHQG-HCM (UIT)
