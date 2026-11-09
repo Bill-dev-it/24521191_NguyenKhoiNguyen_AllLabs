@@ -35,6 +35,18 @@ describe('Lab03 HW1 physical keyboard and accessible pads', () => {
     expect(screen.getByRole('status')).toHaveTextContent('No hits yet.');
   });
 
+  it('ignores physical key shortcuts while contenteditable or searchbox is focused', () => {
+    render(
+      <div>
+        <App />
+        <div data-testid="editable" contentEditable="true" />
+      </div>
+    );
+    const editable = screen.getByTestId('editable');
+    fireEvent.keyDown(editable, { code: 'KeyW', key: 'w' });
+    expect(screen.getByRole('status')).toHaveTextContent('No hits yet.');
+  });
+
   it('removes its keydown listener on unmount', () => {
     const spy = vi.spyOn(window, 'removeEventListener');
     const view = render(<App />);

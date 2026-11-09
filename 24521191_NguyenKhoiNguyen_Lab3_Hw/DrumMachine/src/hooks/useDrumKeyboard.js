@@ -13,7 +13,7 @@ export function useDrumKeyboard(padMap, onTriggerPad, isEnabled = true) {
       const target = event.target;
       if (
         target instanceof Element &&
-        target.closest('input, textarea, select, [role="textbox"], [contenteditable]:not([contenteditable="false"])')
+        target.closest('input, textarea, select, [role="textbox"], [role="searchbox"], [role="combobox"], [contenteditable]:not([contenteditable="false"])')
       ) return;
 
       const pad = padMap.get(event.code);
