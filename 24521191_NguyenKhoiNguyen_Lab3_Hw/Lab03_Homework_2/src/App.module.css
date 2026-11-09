@@ -52,3 +52,27 @@
   color: var(--accent, #38bdf8);
   border: 1px solid #334155;
 }
+
+.badgeRec {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 9999px;
+  background: #450a0a;
+  color: #f87171;
+  border: 1px solid #7f1d1d;
+}
+
+.badgePlay {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 9999px;
+  background: #082f49;
+  color: #38bdf8;
+  border: 1px solid #0369a1;
+}

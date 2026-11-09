@@ -1,0 +1,224 @@
+.panel {
+  background: var(--panel-bg, #162032);
+  border: 1px solid var(--border-color, #2d3f5a);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #f0f6fc;
+}
+
+.subtext {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+  color: var(--text-muted, #94a3b8);
+}
+
+.statusBadge {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.badgePlaying {
+  background: #0284c7;
+  color: #ffffff;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  display: inline-block;
+  animation: pulse 1.5s infinite;
+}
+
+.badgeRecording {
+  background: #dc2626;
+  color: #ffffff;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  display: inline-block;
+}
+
+.badgeIdle {
+  background: #334155;
+  color: #cbd5e1;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  display: inline-block;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.75; }
+}
+
+.buttonRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn {
+  padding: 0.55rem 1.1rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border-radius: 0.5rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn:focus-visible {
+  outline: 3px solid #ffd15d;
+  outline-offset: 2px;
+}
+
+.btnRecord {
+  background: #e11d48;
+  color: #ffffff;
+}
+
+.btnRecord:hover:not(:disabled) {
+  background: #be123c;
+}
+
+.btnPlay {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.btnPlay:hover:not(:disabled) {
+  background: #0369a1;
+}
+
+.btnStop {
+  background: #f59e0b;
+  color: #0f172a;
+}
+
+.btnStop:hover:not(:disabled) {
+  background: #d97706;
+}
+
+.btnClear {
+  background: #334155;
+  color: #f1f5f9;
+  border-color: #475569;
+}
+
+.btnClear:hover:not(:disabled) {
+  background: #475569;
+}
+
+.speedGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+
+.speedLabel {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted, #94a3b8);
+  margin-right: 0.2rem;
+}
+
+.btnSpeed {
+  padding: 0.35rem 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: #1e293b;
+  color: #94a3b8;
+  border: 1px solid #334155;
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+.btnSpeed:hover {
+  color: #ffffff;
+  border-color: #64748b;
+}
+
+.btnSpeedActive {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #38bdf8;
+}
+
+.btnSpeed:focus-visible {
+  outline: 2px solid #ffd15d;
+  outline-offset: 2px;
+}
+
+.eventLog {
+  border-top: 1px solid #2d3f5a;
+  padding-top: 0.75rem;
+}
+
+.logTitle {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted, #94a3b8);
+}
+
+.eventList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-height: 12rem;
+  overflow-y: auto;
+}
+
+.eventItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.6rem;
+  background: #0f172a;
+  border: 1px solid #28374d;
+  border-radius: 0.4rem;
+  font-size: 0.8rem;
+}
+
+.eventIndex {
+  color: #64748b;
+  font-size: 0.72rem;
+}
+
+.eventName {
+  color: #38bdf8;
+}
+
+.eventFreq {
+  color: #94a3b8;
+}
+
+.eventDelta {
+  color: #a7f3d0;
+  font-family: monospace;
+}
+
+.eventDuration {
+  color: #fde047;
+  font-family: monospace;
+}
