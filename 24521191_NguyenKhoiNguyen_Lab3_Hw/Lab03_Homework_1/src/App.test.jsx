@@ -88,4 +88,11 @@ describe('Lab03 HW1 physical keyboard and accessible pads', () => {
     fireEvent.click(kickButton);
     expect(await screen.findByRole('alert')).toHaveTextContent('Audio error: Sample decode failed');
   });
+
+  it('disposes audio engine when component unmounts', () => {
+    const disposeSpy = vi.spyOn(DrumAudioEngine.prototype, 'dispose');
+    const { unmount } = render(<App />);
+    unmount();
+    expect(disposeSpy).toHaveBeenCalled();
+  });
 });

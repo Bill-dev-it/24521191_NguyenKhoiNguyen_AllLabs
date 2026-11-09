@@ -2,7 +2,7 @@
 
 **Assignment:** Production Studio Drum Kit — React 19, WCAG 2.2 AA & Lighthouse Accessibility 100 target  
 **Repository:** `Bill-dev-it/24521191_NguyenKhoiNguyen_AllLabs` (`main`)  
-**New project:** `24521191_NguyenKhoiNguyen_Lab3_Hw/DrumMachine/`  
+**New project:** `24521191_NguyenKhoiNguyen_Lab3_Hw/Lab03_Homework_1/`  
 **Authoring date:** 2026-11-09  
 **Current state:** PLANNED — no new HW1 source code or local test output has been verified.  
 **Governing source:** existing `24521191_NguyenKhoiNguyen_Lab3_Ex/PROJECT_RULES.md` (do not duplicate permanent rules without resolving the single-source-of-truth policy).
@@ -53,10 +53,10 @@
   - [ ] **1.1.3** Review existing Lab03 governing `PROJECT_RULES.md` (single source of truth).
 - [ ] **1.2** Create isolated Homework workspace.
   - [ ] **1.2.1** Create parent folder `24521191_NguyenKhoiNguyen_Lab3_Hw`.
-  - [ ] **1.2.2** Scaffold `DrumMachine` using Vite's React template.
+  - [ ] **1.2.2** Scaffold `Lab03_Homework_1` using Vite's React template.
   - [ ] **1.2.3** Run `npm install`; verify `react`/`react-dom` major version 19.
   - [ ] **1.2.4** Keep generated `.gitignore`; inspect `node_modules`/`dist` exclusions.
-- [ ] **1.3** Place this document as `DrumMachine/TASK_DECOMPOSITION.md`.
+- [ ] **1.3** Place this document as `Lab03_Homework_1/TASK_DECOMPOSITION.md`.
   - [ ] **1.3.1** Confirm source-to-target inheritance decisions remain accurate.
   - [ ] **1.3.2** Record sample assets source and the new pad-code map.
   - [ ] **1.3.3** Keep every checklist item unchecked until verified locally.
@@ -181,7 +181,7 @@
 ```text
 24521191_NguyenKhoiNguyen_AllLabs/
 └── 24521191_NguyenKhoiNguyen_Lab3_Hw/
-    └── DrumMachine/
+    └── Lab03_Homework_1/
         ├── public/
         │   └── sounds/              # 7 `.wav` files reused from Lab01 HW2
         ├── src/

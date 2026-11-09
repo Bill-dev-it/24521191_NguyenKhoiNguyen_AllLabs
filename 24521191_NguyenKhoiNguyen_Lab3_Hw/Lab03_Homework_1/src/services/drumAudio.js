@@ -46,6 +46,7 @@ export class DrumAudioEngine {
       });
       if (!response.ok) throw new Error(`Could not load ${pad.sampleUrl}: HTTP ${response.status}`);
       const bytes = await response.arrayBuffer();
+      if (this.disposed || context.state === 'closed') throw new Error('Audio was disposed before sample loaded');
       const audioBuffer = await context.decodeAudioData(bytes);
       if (this.disposed) throw new Error('Audio was disposed before sample loaded');
       this.buffers.set(pad.id, audioBuffer);
@@ -97,7 +98,7 @@ export class DrumAudioEngine {
 
   setVolume(value) {
     this.volume = Math.max(0, Math.min(1, value));
-    if (this.master && this.context && this.context.state !== 'closed') {
+    if (this.master && this.context && this.context.state === 'running') {
       this.master.gain.setTargetAtTime(this.volume, this.context.currentTime, 0.015);
     }
   }
