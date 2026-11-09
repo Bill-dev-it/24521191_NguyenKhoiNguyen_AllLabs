@@ -1,0 +1,35 @@
+.container {
+  width: min(100% - 1.5rem, 1240px);
+  margin-inline: auto;
+  padding-block: 1.5rem 3.5rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.hero {
+  padding-block: 0.5rem 1rem;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--accent, #38bdf8);
+}
+
+.title {
+  margin: 0.35rem 0 0.5rem;
+  font-size: clamp(1.8rem, 4.5vw, 2.75rem);
+  font-weight: 800;
+  color: #f8fafc;
+  line-height: 1.2;
+}
+
+.description {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-muted, #94a3b8);
+  max-width: 65ch;
+  line-height: 1.5;
+}
