@@ -1,5 +1,8 @@
 // Pure domain schema for 88-Key Acoustic / Digital Piano (A0 to C8, MIDI 21 to 108)
 
+export const WHITE_KEY_WIDTH = 32; // px
+export const BLACK_KEY_WIDTH = 20; // px
+
 export const PITCH_NAMES = Object.freeze([
   'C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'
 ]);
@@ -26,17 +29,21 @@ export function generatePianoNotes() {
     const isBlack = BLACK_PITCH_CLASSES.has(pitchClass);
     const noteName = midiToNoteName(midi);
     const freqHz = midiToFrequency(midi);
-    
-    // Position tracking: each white key has an index 0..51.
-    // Black keys are positioned relative to the preceding white key.
+    const octave = Math.floor(midi / 12) - 1;
+
+    // Stable pre-computed style reference for black keys to guarantee React.memo bailout
+    const leftPx = isBlack ? (whiteIndex * WHITE_KEY_WIDTH - (BLACK_KEY_WIDTH / 2)) : undefined;
+    const style = isBlack ? Object.freeze({ left: `${leftPx}px` }) : undefined;
+
     const keyData = {
       midi,
       noteName,
       pitchClass,
-      octave: Math.floor(midi / 12) - 1,
+      octave,
       isBlack,
       freqHz,
       whiteIndex: isBlack ? whiteIndex - 1 : whiteIndex,
+      style,
       label: midi === 60 ? 'C4 (Middle C)' : noteName,
     };
 

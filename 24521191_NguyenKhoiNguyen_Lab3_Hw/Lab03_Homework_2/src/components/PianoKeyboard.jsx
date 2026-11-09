@@ -3,7 +3,6 @@ import { PianoKey } from './PianoKey';
 import styles from './PianoKeyboard.module.css';
 
 const WHITE_KEY_WIDTH = 32; // px
-const BLACK_KEY_WIDTH = 20; // px
 
 const JUMP_TARGETS = [
   { label: 'Bass (A0)', midi: 21, whiteOffset: 0 },
@@ -62,26 +61,16 @@ export function PianoKeyboard({
         aria-label="Piano keyboard scroll area. Press left and right arrows to scroll."
       >
         <div className={styles.keyboard}>
-          {notes.map((note) => {
-            const isPressed = activeMidiSet.has(note.midi);
-            let style = undefined;
-
-            if (note.isBlack) {
-              const leftPx = (note.whiteIndex + 1) * WHITE_KEY_WIDTH - (BLACK_KEY_WIDTH / 2);
-              style = { left: `${leftPx}px` };
-            }
-
-            return (
-              <PianoKey
-                key={note.midi}
-                note={note}
-                isPressed={isPressed}
-                onNoteOn={onNoteOn}
-                onNoteOff={onNoteOff}
-                style={style}
-              />
-            );
-          })}
+          {notes.map((note) => (
+            <PianoKey
+              key={note.midi}
+              note={note}
+              isPressed={activeMidiSet.has(note.midi)}
+              onNoteOn={onNoteOn}
+              onNoteOff={onNoteOff}
+              style={note.style}
+            />
+          ))}
         </div>
       </div>
     </section>
