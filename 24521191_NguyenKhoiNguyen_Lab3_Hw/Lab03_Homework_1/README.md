@@ -41,5 +41,5 @@ npm run preview    # vite preview on local host
 - **Mobile Responsive Target:** 320px and 375px without horizontal scroll.
 
 ## Author
-- Nguyễn Khởi Nguyên — MSSV: 24521191
+- Nguyễn Khôi Nguyên — MSSV: 24521191
 - Trường Đại học Công nghệ Thông tin — ĐHQG-HCM (UIT)

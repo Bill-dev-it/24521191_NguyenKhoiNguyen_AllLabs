@@ -1,7 +1,7 @@
 # Lab 03 — Homework 3: KRAFTON x PUBG Vietnam Championship & Airdrop Arena
 
 **Môn học:** Phát triển ứng dụng Web (MSIS207) — Lab 03  
-**Sinh viên:** Nguyễn Khởi Nguyên — **MSSV:** 24521191  
+**Sinh viên:** Nguyễn Khôi Nguyên — **MSSV:** 24521191  
 **Công nghệ:** React 19, TypeScript, Vite, CSS Modules, Vitest, Testing Library, oxlint  
 **Repository:** `Bill-dev-it/24521191_NguyenKhoiNguyen_AllLabs` (`main`)  
 **Thư mục làm việc:** `24521191_NguyenKhoiNguyen_Lab3_Hw/Lab03_Homework_3/`
