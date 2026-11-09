@@ -154,6 +154,27 @@ describe('Lab03 HW2 — 88-Key Polyphonic Piano & FIFO Sequencer', () => {
     synth.dispose();
   });
 
+  it('prevents onended race condition from deleting a newly re-triggered voice', () => {
+    const synth = new PolyphonicSynth();
+    synth.noteOn(60, 261.63);
+    const firstVoice = synth.voices.get(60);
+
+    // Rapidly re-trigger middle C before old oscillator finishes
+    synth.noteOn(60, 261.63);
+    const secondVoice = synth.voices.get(60);
+
+    expect(secondVoice).toBeDefined();
+    expect(secondVoice).not.toBe(firstVoice);
+
+    // Fire onended on first oscillator
+    if (firstVoice.osc.onended) firstVoice.osc.onended();
+
+    // Verify second voice remains active in map
+    expect(synth.voices.get(60)).toBe(secondVoice);
+
+    synth.dispose();
+  });
+
   it('R08 & R09: records events in FIFO order and scales speed', () => {
     const synth = new PolyphonicSynth();
     const sequencer = new FIFOSequencer(synth);
