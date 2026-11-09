@@ -101,7 +101,7 @@ describe('Lab03 HW2 — 88-Key Polyphonic Piano & FIFO Sequencer', () => {
     expect(midiToFrequency(21)).toBe(27.5);
   });
 
-  it('R03 & R04: renders 88 accessible buttons and updates pressed state', () => {
+  it('R03 & R04: renders 88 accessible buttons and updates pressed state on click', () => {
     render(<App />);
     const buttons = screen.getAllByRole('button', { name: /^Play note/ });
     expect(buttons).toHaveLength(88);
@@ -114,6 +114,29 @@ describe('Lab03 HW2 — 88-Key Polyphonic Piano & FIFO Sequencer', () => {
 
     fireEvent.mouseUp(middleC);
     expect(middleC).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('triggers physical keyboard shortcut KeyA for C4 but ignores held key repeat', () => {
+    render(<App />);
+    const middleC = screen.getByRole('button', { name: /Play note C4 \(Middle C\)/ });
+
+    fireEvent.keyDown(window, { code: 'KeyA', key: 'a' });
+    expect(middleC).toHaveAttribute('aria-pressed', 'true');
+
+    // Key repeat event must not re-trigger or throw
+    fireEvent.keyDown(window, { code: 'KeyA', key: 'a', repeat: true });
+    expect(middleC).toHaveAttribute('aria-pressed', 'true');
+
+    fireEvent.keyUp(window, { code: 'KeyA', key: 'a' });
+    expect(middleC).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('removes keyboard shortcut event listeners on unmount', () => {
+    const removeSpy = vi.spyOn(window, 'removeEventListener');
+    const { unmount } = render(<App />);
+    unmount();
+    expect(removeSpy).toHaveBeenCalledWith('keydown', expect.any(Function));
+    expect(removeSpy).toHaveBeenCalledWith('keyup', expect.any(Function));
   });
 
   it('R05 & R06: limits synth voices to 8 and evicts the oldest active voice (FIFO)', () => {

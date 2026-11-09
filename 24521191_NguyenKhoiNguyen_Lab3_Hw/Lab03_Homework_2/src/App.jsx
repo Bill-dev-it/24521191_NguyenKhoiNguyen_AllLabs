@@ -4,6 +4,7 @@ import { PianoKeyboard } from './components/PianoKeyboard';
 import { SequencerControls } from './components/SequencerControls';
 import { PolyphonicSynth, MAX_VOICES } from './audio/PolyphonicSynth';
 import { FIFOSequencer } from './audio/FIFOSequencer';
+import { usePianoKeyboard } from './hooks/usePianoKeyboard';
 import styles from './App.module.css';
 
 export default function App() {
@@ -111,6 +112,8 @@ export default function App() {
     sequencerRef.current?.setSpeed(newSpeed);
     setSpeed(newSpeed);
   }, []);
+
+  usePianoKeyboard(handleNoteOn, handleNoteOff);
 
   return (
     <main className={styles.container}>
