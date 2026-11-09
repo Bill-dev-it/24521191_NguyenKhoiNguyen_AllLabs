@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 
@@ -52,5 +52,31 @@ describe('Lab03 HW1 physical keyboard and accessible pads', () => {
     const view = render(<App />);
     view.unmount();
     expect(spy).toHaveBeenCalledWith('keydown', expect.any(Function));
+  });
+
+  it('handles rapid repeated triggers without visual state corruption', () => {
+    vi.useFakeTimers();
+    render(<App />);
+    const kickButton = screen.getByRole('button', { name: /^Play Kick/ });
+
+    fireEvent.click(kickButton);
+    expect(kickButton).toHaveAttribute('aria-pressed', 'true');
+
+    act(() => {
+      vi.advanceTimersByTime(100);
+    });
+    fireEvent.click(kickButton);
+    expect(kickButton).toHaveAttribute('aria-pressed', 'true');
+
+    act(() => {
+      vi.advanceTimersByTime(70);
+    });
+    expect(kickButton).toHaveAttribute('aria-pressed', 'true');
+
+    act(() => {
+      vi.advanceTimersByTime(100);
+    });
+    expect(kickButton).toHaveAttribute('aria-pressed', 'false');
+    vi.useRealTimers();
   });
 });
