@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
+import { DrumAudioEngine } from './services/drumAudio';
 
 vi.mock('./services/drumAudio', () => ({
   DrumAudioEngine: class {
@@ -78,5 +79,13 @@ describe('Lab03 HW1 physical keyboard and accessible pads', () => {
     });
     expect(kickButton).toHaveAttribute('aria-pressed', 'false');
     vi.useRealTimers();
+  });
+
+  it('displays an accessible alert when audio playback reports an error', async () => {
+    vi.spyOn(DrumAudioEngine.prototype, 'play').mockRejectedValueOnce(new Error('Sample decode failed'));
+    render(<App />);
+    const kickButton = screen.getByRole('button', { name: /^Play Kick/ });
+    fireEvent.click(kickButton);
+    expect(await screen.findByRole('alert')).toHaveTextContent('Audio error: Sample decode failed');
   });
 });

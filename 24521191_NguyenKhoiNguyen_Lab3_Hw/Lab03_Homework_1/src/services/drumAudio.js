@@ -72,9 +72,17 @@ export class DrumAudioEngine {
     if (this.disposed) return;
     const context = this.ensureContext();
     // Resume is invoked during the pointer/keyboard gesture, before awaiting samples.
-    const resume = context.state === 'suspended' ? context.resume() : Promise.resolve();
+    const resume = (async () => {
+      if (context.state === 'suspended') {
+        try {
+          await context.resume();
+        } catch (err) {
+          console.warn('AudioContext resume deferred until user interaction:', err);
+        }
+      }
+    })();
     const [, buffer] = await Promise.all([resume, this.loadSample(pad)]);
-    if (this.disposed) return;
+    if (this.disposed || !this.master || !this.context || this.context.state === 'closed') return;
 
     const source = context.createBufferSource();
     source.buffer = buffer;
