@@ -118,8 +118,9 @@ export class FIFOSequencer {
 
         const event = this.events[i];
         // R09: Scale both interval delta and duration by current playback speed
-        const scaledDelta = event.deltaMs / this.speed;
-        const scaledDuration = event.durationMs / this.speed;
+        // Enforce safe minimum duration of 50ms to prevent click artifacts
+        const scaledDelta = Math.max(0, event.deltaMs / this.speed);
+        const scaledDuration = Math.max(50, event.durationMs / this.speed);
 
         if (scaledDelta > 0) {
           await abortableSleep(scaledDelta, signal);

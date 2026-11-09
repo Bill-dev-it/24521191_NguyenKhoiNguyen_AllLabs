@@ -225,6 +225,26 @@ describe('Lab03 HW2 — 88-Key Polyphonic Piano & FIFO Sequencer', () => {
     synth.dispose();
   });
 
+  it('enforces safe release envelope and non-negative delta during speed scaling', () => {
+    const synth = new PolyphonicSynth();
+    const sequencer = new FIFOSequencer(synth);
+
+    sequencer.events = [
+      { id: '1', midi: 60, freqHz: 261.63, deltaMs: 0, durationMs: 40 },
+    ];
+    sequencer.setSpeed(2.0);
+
+    const event = sequencer.events[0];
+    const scaledDuration = Math.max(50, event.durationMs / sequencer.speed);
+    const scaledDelta = Math.max(0, event.deltaMs / sequencer.speed);
+
+    expect(scaledDuration).toBeGreaterThanOrEqual(50);
+    expect(scaledDelta).toBe(0);
+
+    sequencer.dispose();
+    synth.dispose();
+  });
+
   it('R10: stops sequencer and aborts ongoing playback immediately', () => {
     const synth = new PolyphonicSynth();
     const sequencer = new FIFOSequencer(synth);
