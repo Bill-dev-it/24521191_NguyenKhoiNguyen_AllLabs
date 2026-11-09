@@ -1,0 +1,44 @@
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import App from './App';
+
+vi.mock('./services/drumAudio', () => ({
+  DrumAudioEngine: class {
+    preload() { return Promise.resolve(); }
+    play() { return Promise.resolve(); }
+    setVolume() {}
+    getDecibels() { return -60; }
+    dispose() { return Promise.resolve(); }
+  },
+}));
+
+afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+
+describe('Lab03 HW1 physical keyboard and accessible pads', () => {
+  it('renders seven native accessible pads', () => {
+    render(<App />);
+    expect(screen.getAllByRole('button', { name: /^Play / })).toHaveLength(7);
+  });
+
+  it('triggers KeyW but ignores held-key auto-repeat', () => {
+    render(<App />);
+    fireEvent.keyDown(window, { code: 'KeyW', key: 'w' });
+    fireEvent.keyDown(window, { code: 'KeyW', key: 'w', repeat: true });
+    expect(screen.getByRole('status')).toHaveTextContent('Last hit: Kick (W)');
+    expect(within(screen.getByRole('list', { name: /recent hits/i })).getAllByRole('listitem')).toHaveLength(1);
+  });
+
+  it('ignores physical key shortcuts while an input is focused', () => {
+    render(<App />);
+    const volume = screen.getByRole('slider', { name: /master volume/i });
+    fireEvent.keyDown(volume, { code: 'KeyW', key: 'w' });
+    expect(screen.getByRole('status')).toHaveTextContent('No hits yet.');
+  });
+
+  it('removes its keydown listener on unmount', () => {
+    const spy = vi.spyOn(window, 'removeEventListener');
+    const view = render(<App />);
+    view.unmount();
+    expect(spy).toHaveBeenCalledWith('keydown', expect.any(Function));
+  });
+});
