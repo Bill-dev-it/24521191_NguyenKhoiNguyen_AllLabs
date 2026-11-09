@@ -33,3 +33,22 @@
   max-width: 65ch;
   line-height: 1.5;
 }
+
+.statusRow {
+  margin-top: 0.75rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 9999px;
+  background: #1e293b;
+  color: var(--accent, #38bdf8);
+  border: 1px solid #334155;
+}
