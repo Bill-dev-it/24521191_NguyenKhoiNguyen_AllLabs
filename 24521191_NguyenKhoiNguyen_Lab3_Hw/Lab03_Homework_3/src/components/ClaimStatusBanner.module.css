@@ -1,0 +1,58 @@
+.banner {
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+
+.bannerIdle {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border-color: var(--border-color);
+}
+
+.bannerPending {
+  background: rgba(0, 210, 211, 0.1);
+  color: var(--accent-cyan);
+  border-color: rgba(0, 210, 211, 0.3);
+}
+
+.bannerConfirmed {
+  background: rgba(242, 169, 0, 0.1);
+  color: var(--accent-gold);
+  border-color: rgba(242, 169, 0, 0.4);
+}
+
+.bannerRolledBack {
+  background: rgba(230, 57, 70, 0.12);
+  color: #ff6b6b;
+  border-color: rgba(230, 57, 70, 0.4);
+}
+
+.bannerError {
+  background: rgba(230, 57, 70, 0.15);
+  color: #ff6b6b;
+  border-color: var(--accent-red);
+}
+
+.resetBtn {
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  color: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.resetBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}

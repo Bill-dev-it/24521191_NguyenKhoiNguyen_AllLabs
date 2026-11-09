@@ -1,0 +1,134 @@
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  border-color: rgba(242, 169, 0, 0.4);
+  transform: translateY(-2px);
+}
+
+.badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(242, 169, 0, 0.2);
+  color: var(--accent-gold);
+  border: 1px solid var(--accent-gold);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+
+.header {
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  padding-right: 4rem;
+}
+
+.description {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.metaRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 1.25rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.priceLabel {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--accent-gold);
+}
+
+.stock {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.stockCount {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.stockEmpty {
+  color: var(--accent-red);
+}
+
+.actionsRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.claimButton {
+  background: var(--accent-gold);
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  padding: 0.75rem 1rem;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.claimButton:hover:not(:disabled) {
+  background: var(--accent-gold-hover);
+  box-shadow: 0 0 15px rgba(242, 169, 0, 0.4);
+}
+
+.claimButton:disabled {
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  border: 1px solid var(--border-color);
+}
+
+.conflictButton {
+  background: transparent;
+  color: var(--accent-red);
+  border: 1px dashed rgba(230, 57, 70, 0.4);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  padding: 0.4rem;
+  transition: background 0.2s ease;
+}
+
+.conflictButton:hover:not(:disabled) {
+  background: rgba(230, 57, 70, 0.1);
+}
