@@ -1,4 +1,5 @@
 import InputField from "./InputField.jsx";
+import ShowData from "./ShowData.jsx";
 import { useFormContext } from "./FormContext.js";
 
 export default function SimpleForm() {
@@ -59,12 +60,7 @@ export default function SimpleForm() {
         </p>
       )}
 
-      {submittedData && (
-        <p className="form-success" role="status">
-          Validation passed. Data inspector will be
-          integrated in the next checkpoint.
-        </p>
-      )}
+      {submittedData && <ShowData data={submittedData} />}
     </section>
   );
 }
