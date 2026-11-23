@@ -1,3 +1,5 @@
+import { lazy, Suspense } from "react";
+
 import {
   Link,
   Navigate,
@@ -6,9 +8,15 @@ import {
 } from "react-router";
 
 import PeopleLayout from "./components/PeopleLayout.jsx";
+import PersonSkeleton from "./components/PersonSkeleton.jsx";
 import { SMART_PEOPLE } from "./data/scientists.js";
 
 import "./App.css";
+
+// Preserve Exercise 1.1 code splitting
+const PersonDetail = lazy(() =>
+  import("./components/PersonDetail.jsx")
+);
 
 function DirectoryWelcome() {
   return (
@@ -16,22 +24,17 @@ function DirectoryWelcome() {
       <h3>Welcome to People Directory</h3>
       <p>
         Select a person from the navigation
-        to view their profile.
+        to view their detailed profile.
       </p>
     </section>
   );
 }
 
-// Temporary checkpoint view before Commit 2
-function DetailPending() {
+function PersonDetailRoute() {
   return (
-    <section className="welcome-card">
-      <h3>Detail route initialized</h3>
-      <p>
-        Dynamic person lookup is implemented
-        in the next checkpoint.
-      </p>
-    </section>
+    <Suspense fallback={<PersonSkeleton />}>
+      <PersonDetail people={SMART_PEOPLE} />
+    </Suspense>
   );
 }
 
@@ -59,12 +62,21 @@ export default function App() {
         path="/people"
         element={<PeopleLayout people={SMART_PEOPLE} />}
       >
-        <Route index element={<DirectoryWelcome />} />
+        <Route
+          index
+          element={<DirectoryWelcome />}
+        />
 
-        <Route path=":id" element={<DetailPending />} />
+        <Route
+          path=":id"
+          element={<PersonDetailRoute />}
+        />
       </Route>
 
-      <Route path="*" element={<AppNotFound />} />
+      <Route
+        path="*"
+        element={<AppNotFound />}
+      />
     </Routes>
   );
 }
