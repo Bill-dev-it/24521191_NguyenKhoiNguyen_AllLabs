@@ -1,0 +1,115 @@
+/* Lab04 Exercise 1.3 — Mobile-First Form */
+
+.form-page {
+  max-width: 860px;
+}
+
+.form-back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.form-card,
+.inspector-panel {
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.form-header {
+  margin-bottom: 2rem;
+}
+
+.form-header h1 {
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  overflow-wrap: anywhere;
+}
+
+.form-header > p:last-child {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.form-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.form-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-field label {
+  font-weight: 600;
+}
+
+.form-control {
+  width: 100%;
+  min-width: 0;
+  padding: 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: 0.625rem;
+  background: #0b1020;
+  color: #edf2ff;
+  font: inherit;
+}
+
+.form-control:focus-visible,
+.submit-button:focus-visible,
+.form-back-link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.form-control[aria-invalid="true"] {
+  border-color: #fca5a5;
+}
+
+.form-error {
+  margin: 0.25rem 0;
+  color: #fecaca;
+  font-size: 0.875rem;
+}
+
+.form-success {
+  margin-top: 1.5rem;
+  color: #86efac;
+}
+
+.submit-button {
+  min-height: 44px;
+  margin-top: 1.5rem;
+  padding: 0.875rem 1.5rem;
+  border: 0;
+  border-radius: 0.625rem;
+  background: #96aaff;
+  color: #0b1020;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .form-card,
+  .inspector-panel {
+    padding: 2rem;
+  }
+
+  .form-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-field:last-child {
+    grid-column: 1 / -1;
+  }
+}
