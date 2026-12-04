@@ -1,0 +1,97 @@
+.reels-feed {
+  height: 100dvh;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior-y: contain;
+  border-radius: 1rem;
+  background: #050812;
+}
+
+.reel-slide {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background: #050812;
+}
+
+.reel-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reel-overlay {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 2rem 1rem;
+  color: #fff;
+  background: linear-gradient(
+    transparent,
+    rgba(0, 0, 0, 0.92)
+  );
+}
+
+.reel-ticker {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  animation: reel-marquee 8s linear infinite alternate;
+}
+
+.reel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.reel-actions button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.75rem 1rem;
+  border: 2px solid #fff;
+  border-radius: 0.625rem;
+  background: #fff;
+  color: #111827;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reel-actions button:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 3px;
+}
+
+@keyframes reel-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-15%, 0, 0);
+  }
+}
+
+@media (min-width: 768px) {
+  .reel-overlay {
+    padding: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-ticker {
+    animation: none;
+    transform: none;
+  }
+
+  .reels-feed {
+    scroll-behavior: auto;
+  }
+}
