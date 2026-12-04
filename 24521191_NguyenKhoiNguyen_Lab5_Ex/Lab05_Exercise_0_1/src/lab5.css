@@ -1,0 +1,138 @@
+:root {
+  --lab5-bg: #0b1020;
+  --lab5-panel: #172238;
+  --lab5-text: #edf2ff;
+  --lab5-muted: #c4d0e4;
+  --lab5-border: #465675;
+  --lab5-accent: #a9c0ff;
+  --lab5-button-text: #0b1020;
+}
+
+:root[data-theme="light"] {
+  --lab5-bg: #f5f7fc;
+  --lab5-panel: #ffffff;
+  --lab5-text: #18243d;
+  --lab5-muted: #475569;
+  --lab5-border: #65748b;
+  --lab5-accent: #1d4ed8;
+  --lab5-button-text: #ffffff;
+}
+
+.lab5-shell {
+  min-height: 100dvh;
+  padding: 2rem 1rem;
+  background: var(--lab5-bg);
+  color: var(--lab5-text);
+}
+
+.lab5-shell > * {
+  width: min(100%, 920px);
+  margin-inline: auto;
+}
+
+.lab5-header {
+  margin-bottom: 2rem;
+}
+
+.lab5-eyebrow {
+  color: var(--lab5-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.lab5-header h1 {
+  font-size: clamp(1.8rem, 6vw, 3rem);
+}
+
+.lab5-header p,
+.lab5-card p {
+  color: var(--lab5-muted);
+  line-height: 1.6;
+}
+
+.lab5-nav,
+.lab5-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.lab5-nav {
+  margin-bottom: 1.5rem;
+}
+
+.lab5-nav a {
+  color: var(--lab5-text);
+}
+
+.lab5-card {
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--lab5-border);
+  border-radius: 1rem;
+  background: var(--lab5-panel);
+}
+
+.lab5-metrics {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 150px), 1fr)
+  );
+  gap: 1rem;
+}
+
+.lab5-metrics dt {
+  color: var(--lab5-muted);
+}
+
+.lab5-metrics dd {
+  margin: 0.4rem 0 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.lab5-button {
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--lab5-border);
+  border-radius: 0.6rem;
+  background: var(--lab5-accent);
+  color: var(--lab5-button-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lab5-button[aria-pressed="true"] {
+  outline: 2px solid var(--lab5-text);
+  outline-offset: 2px;
+}
+
+.lab5-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lab5-button:focus-visible,
+.lab5-nav a:focus-visible {
+  outline: 3px solid var(--lab5-accent);
+  outline-offset: 3px;
+}
+
+.lab5-status {
+  display: block;
+  margin-top: 1rem;
+  color: var(--lab5-muted);
+}
+
+@media (min-width: 768px) {
+  .lab5-shell {
+    padding: 3rem 2rem;
+  }
+
+  .lab5-card {
+    padding: 2rem;
+  }
+}
