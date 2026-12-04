@@ -1,0 +1,8 @@
+.agent-shell { min-height:100dvh; padding:clamp(1rem,4vw,3rem); background:#0b1020; color:#edf2ff; }
+.agent-shell > * { max-width:960px; margin-inline:auto; }
+.agent-eyebrow { color:#a9c0ff; font-size:.85rem; font-weight:700; letter-spacing:.08em; }
+.agent-shell header h1 { font-size:clamp(1.7rem,5vw,3rem); }
+.agent-shell a { color:#b5d3ff; }
+.agent-panel { padding:clamp(1rem,3vw,2rem); border:1px solid #465675; background:#172238; border-radius:1rem; margin-block:1.5rem; }
+.agent-panel :is(p,li) { line-height:1.6; overflow-wrap:anywhere; }
+.agent-shell :focus-visible { outline:3px solid #facc15; outline-offset:3px; }
