@@ -95,3 +95,8 @@
     scroll-behavior: auto;
   }
 }
+
+.endorse-control { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.endorse-control output { font-weight: 700; color: #fff; }
+.endorse-control p[role="alert"] { width: 100%; color: #ffe1e1; }
+.endorse-control button:disabled { opacity: .65; cursor: wait; }
