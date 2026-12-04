@@ -43,40 +43,6 @@ export default function StateControls() {
           </button>
         ))}
       </div>
-
-      <h3>Page State Demo</h3>
-      <div className="lab5-actions">
-        <button
-          type="button"
-          className="lab5-button"
-          disabled={currentPage === 1}
-          onClick={() =>
-            dispatch({
-              type: "SET_PAGE",
-              payload: currentPage - 1,
-            })
-          }
-        >
-          Previous
-        </button>
-
-        <button
-          type="button"
-          className="lab5-button"
-          onClick={() =>
-            dispatch({
-              type: "SET_PAGE",
-              payload: currentPage + 1,
-            })
-          }
-        >
-          Next
-        </button>
-      </div>
-
-      <output className="lab5-status" aria-live="polite">
-        Current page: {currentPage}
-      </output>
     </section>
   );
 }

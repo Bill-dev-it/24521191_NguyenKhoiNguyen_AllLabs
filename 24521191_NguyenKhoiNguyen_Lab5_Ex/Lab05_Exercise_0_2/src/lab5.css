@@ -136,3 +136,67 @@
     padding: 2rem;
   }
 }
+
+
+/* Exercise 0.2 — Container Query Architecture */
+
+.evidence-container {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+}
+
+.evidence-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.evidence-card {
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--lab5-border);
+  border-radius: 0.875rem;
+  background: var(--lab5-bg);
+}
+
+.evidence-card h3 {
+  overflow-wrap: anywhere;
+}
+
+.evidence-card .lab5-metrics {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.evidence-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.evidence-pagination span {
+  font-variant-numeric: tabular-nums;
+}
+
+@container (min-width: 36rem) {
+  .evidence-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 56rem) {
+  .evidence-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .evidence-card,
+  .lab5-button {
+    transition: none;
+    animation: none;
+  }
+}

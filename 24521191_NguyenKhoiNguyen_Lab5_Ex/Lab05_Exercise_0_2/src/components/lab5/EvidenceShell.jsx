@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import ThemeToggle from "./ThemeToggle.jsx";
 import StateControls from "./StateControls.jsx";
+import EvidenceGrid from "./EvidenceGrid.jsx";
 import "../../lab5.css";
 
 export default function EvidenceShell() {
@@ -34,6 +35,8 @@ export default function EvidenceShell() {
       </section>
 
       <StateControls />
+
+      <EvidenceGrid />
     </main>
   );
 }
