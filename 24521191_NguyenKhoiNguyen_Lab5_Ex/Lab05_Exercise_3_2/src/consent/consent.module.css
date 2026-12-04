@@ -1,0 +1,10 @@
+.dialog { width:min(95vw,32rem); max-height:85dvh; overflow-y:auto; color:#101a2b;
+  background:#fff; border:3px solid #1d4ed8; border-radius:1rem; padding:1.5rem; }
+.dialog::backdrop { background:rgb(0 0 0 / 78%); }
+.dialog dt { font-weight:700; margin-top:1rem; }
+.dialog dd { margin:.25rem 0; overflow-wrap:anywhere; }
+.preview { white-space:pre-wrap; padding:1rem; border:1px solid #64748b; background:#f1f5f9; }
+.actions { display:flex; flex-wrap:wrap; gap:1rem; margin-top:1.5rem; }
+.actions button { min-height:44px; padding:.75rem 1rem; border:2px solid #1e3a8a; border-radius:.4rem;
+  background:#1d4ed8; color:white; font:inherit; cursor:pointer; }
+.actions button:focus-visible { outline:3px solid #b45309; outline-offset:3px; }
