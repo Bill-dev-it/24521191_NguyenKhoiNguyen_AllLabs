@@ -1,0 +1,43 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Homework 2 backend
+server/.env
+server/node_modules/
+server/.env.*
+!server/.env.example
+
+
+# Homework 03 backend
+.env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+!server/.env.example
+node_modules/
+server/node_modules/
+dist/
+
