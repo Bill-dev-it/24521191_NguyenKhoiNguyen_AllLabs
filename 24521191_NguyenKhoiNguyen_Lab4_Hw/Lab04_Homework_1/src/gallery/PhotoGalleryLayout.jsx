@@ -76,14 +76,20 @@ export default function PhotoGalleryLayout() {
           Showing {visiblePhotos.length} of {PHOTOS.length} sample photos
         </p>
         <div className="gallery-grid">
-          {visiblePhotos.map((photo) => (
+          {visiblePhotos.map((photo, index) => (
             <article key={photo.id} className="gallery-card">
               <button type="button" className="gallery-photo-button"
                 ref={(element) => { if (element) cardButtonRefs.current.set(photo.id, element); else cardButtonRefs.current.delete(photo.id); }}
                 aria-label={`Open ${photo.title} in lightbox`}
                 onClick={() => openPhoto(photo)}>
-                <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height}
-                  loading="lazy" decoding="async"
+                <img
+                  src={photo.thumbSrc ?? photo.src}
+                  alt={photo.alt}
+                  width="640"
+                  height="480"
+                  loading={index < 2 ? 'eager' : 'lazy'}
+                  fetchPriority={index === 0 ? 'high' : 'auto'}
+                  decoding="async"
                   onError={(event) => {
                     if (!event.currentTarget.src.endsWith('/gallery-fallback.svg')) {
                       event.currentTarget.src = '/gallery-fallback.svg';
