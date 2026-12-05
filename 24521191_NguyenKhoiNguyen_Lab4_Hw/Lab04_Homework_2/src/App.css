@@ -1,0 +1,217 @@
+.page-shell {
+  width: min(100% - 2rem, 1100px);
+  margin-inline: auto;
+  padding-block: 2rem;
+}
+
+.page-header {
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.page-header h1 {
+  margin-block: 0.5rem;
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.page-header > p:last-child {
+  color: var(--muted);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.directory-panel,
+.detail-panel {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  padding: 1.5rem;
+}
+
+.directory-panel h2,
+.detail-region > h2 {
+  font-size: 1.15rem;
+}
+
+.directory-panel ul {
+  padding-left: 1.25rem;
+  line-height: 2;
+}
+
+.detail-panel {
+  min-height: 280px;
+}
+
+.detail-header h3 {
+  margin: 0.5rem 0;
+  font-size: 1.75rem;
+}
+
+.detail-header > p:last-child {
+  color: var(--muted);
+}
+
+.profile-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.profile-details div {
+  min-width: 0;
+}
+
+.profile-details dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.profile-details dd {
+  margin: 0.4rem 0 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* Loading skeleton */
+
+.skeleton-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.loading-label {
+  color: var(--muted);
+}
+
+.skeleton-content {
+  display: grid;
+  gap: 1rem;
+}
+
+.skeleton-line {
+  height: 18px;
+  border-radius: 0.5rem;
+  background: linear-gradient(
+    90deg,
+    #27334c 25%,
+    #40516f 50%,
+    #27334c 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+.skeleton-title {
+  width: 70%;
+  height: 32px;
+}
+
+.skeleton-text {
+  width: 100%;
+}
+
+.skeleton-short {
+  width: 45%;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* Tablet & Desktop */
+
+@media (min-width: 768px) {
+  .workspace {
+    grid-template-columns:
+      minmax(250px, 1fr)
+      minmax(0, 2fr);
+    align-items: start;
+  }
+
+  .page-shell {
+    padding-block: 3rem;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-line {
+    animation: none;
+  }
+}
+
+
+/* Exercise 1.2 — React Router Navigation */
+
+.directory-panel .person-nav {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.person-link {
+  display: block;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.625rem;
+  color: #edf2ff;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.person-link:hover {
+  border-color: var(--accent);
+}
+
+.person-link.active-link {
+  background: #253455;
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.person-link:focus-visible,
+.not-found-card a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.welcome-card,
+.not-found-card {
+  min-height: 280px;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.welcome-card p,
+.not-found-card p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Desktop Master-Detail Grid */
+
+@media (min-width: 768px) {
+  .workspace {
+    grid-template-columns:
+      minmax(280px, 1fr)
+      minmax(0, 2fr);
+  }
+}
