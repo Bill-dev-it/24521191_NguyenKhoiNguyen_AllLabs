@@ -1,0 +1,39 @@
+.tribunal-shell {width:min(100% - 2rem, 1100px);margin-inline:auto;padding:2rem 0 4rem;color:#e9f1ff;}
+.tribunal-header {margin-bottom:1.5rem;}
+.tribunal-header h1 {font-size:clamp(1.9rem,5vw,3rem);line-height:1.12;margin:.6rem 0;}
+.tribunal-kicker {color:#88dddf;font-weight:750;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;}
+.tribunal-header p,.tribunal-hint {color:#bfccdf;line-height:1.6;}
+.tribunal-header a,.tribunal-shell a:not(.appeal-primary) {color:#9fd7ff;text-underline-offset:.2em;}
+.tribunal-panel {background:#172238;border:1px solid #435672;border-radius:16px;padding:clamp(1rem,3vw,1.5rem);margin-block:1rem;}
+.tribunal-panel h2 {margin:0 0 1rem;font-size:1.4rem;}
+.dossier-cards {list-style:none;display:grid;grid-template-columns:1fr;gap:1rem;padding:0;margin:1rem 0;}
+.dossier-cards article {background:#0e182a;border:1px solid #3f5577;border-radius:12px;padding:1.3rem;min-height:210px;}
+.dossier-facts {display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem;margin:0;}
+.dossier-facts>div {min-width:0;}
+.dossier-facts dt {color:#b7c9e6;font-size:.86rem;margin-bottom:.25rem;}
+.dossier-facts dd {margin:0;font-weight:600;overflow-wrap:anywhere;}
+.tribunal-table-wrap {overflow-x:auto;}
+.tribunal-table-wrap table {width:100%;border-collapse:collapse;min-width:510px;text-align:left;}
+.tribunal-table-wrap th,.tribunal-table-wrap td {padding:.8rem .5rem;border-bottom:1px solid #465b78;}
+.tribunal-table-wrap caption {text-align:left;color:#bac8db;caption-side:bottom;padding:.65rem 0;}
+.tribunal-sla {padding:1rem;background:#102f3c;border:1px solid #2e7780;border-radius:12px;margin-bottom:1rem;}
+.tribunal-sla h3 {margin:0;}
+.tribunal-clock {font-variant-numeric:tabular-nums;font-size:clamp(1.45rem,5vw,2rem);font-weight:800;margin:.5rem 0;letter-spacing:.02em;}
+.appeal-form {display:grid;gap:1rem;}
+.appeal-form h3 {margin:.3rem 0 0;}
+.appeal-field {display:grid;gap:.4rem;}
+.appeal-field label {font-weight:650;}
+.appeal-field input:not([type=checkbox]),.appeal-field select,.appeal-field textarea {width:100%;min-height:44px;border:1px solid #8da6c7;border-radius:8px;background:#0e182a;color:#fff;padding:.7rem .8rem;font:inherit;}
+.appeal-field textarea {resize:vertical;line-height:1.55;}
+.appeal-field [aria-invalid=true] {border-color:#ff9cae;}
+.appeal-error,.appeal-api-error {color:#ffc3ce;font-weight:600;}
+.appeal-check {grid-template-columns:22px 1fr;align-items:start;}
+.appeal-check input {margin-top:.3rem;width:18px;height:18px;}
+.appeal-check .appeal-error {grid-column:2;}
+.appeal-primary {background:#a3e2de;color:#08212e !important;border:0;text-decoration:none;display:inline-block;border-radius:8px;padding:.8rem 1rem;font-weight:800;cursor:pointer;justify-self:start;min-height:44px;}
+.appeal-primary:hover {background:#c5f5f0;}
+.appeal-primary:disabled {opacity:.5;cursor:not-allowed;}
+.tribunal-success {color:#b5f3ca;}
+.tribunal-shell :is(a,button,input,select,textarea):focus-visible {outline:3px solid #fbd276;outline-offset:3px;}
+@media(min-width:720px){.dossier-cards{grid-template-columns:repeat(2,minmax(0,1fr));}.dossier-facts{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(prefers-reduced-motion:reduce){.tribunal-shell *, .tribunal-shell *::before,.tribunal-shell *::after{scroll-behavior:auto !important;animation:none !important;transition:none !important;}}
